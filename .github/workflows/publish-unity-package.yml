@@ -24,19 +24,21 @@ jobs:
           token: ${{ secrets.PACKAGE_REPO_TOKEN }}
 
       - name: Copy DLLs
+        env:
+          DEST: ${{ vars.PACKAGE_PATH }}/Runtime
         run: |
-	  DEST="${{ vars.PACKAGE_PATH }}/Runtime"
           mkdir -p "$DEST"
-          cp src/NCalc.Core/bin/Release/netstandard2.0/NCalc.Core.dll "$DEST"
-          cp src/Plugins/NCalc.LambdaCompilation/bin/Release/netstandard2.0/NCalc.LambdaCompilation.dll "$DEST"
-          cp src/Plugins/NCalc.MemoryCache/bin/Release/netstandard2.0/NCalc.MemoryCache.dll "$DEST"
-
+          cp src/NCalc.Core/bin/Release/netstandard2.0/NCalc.Core.dll "$DEST/"
+          cp src/Plugins/NCalc.LambdaCompilation/bin/Release/netstandard2.0/NCalc.LambdaCompilation.dll "$DEST/"
+          cp src/Plugins/NCalc.MemoryCache/bin/Release/netstandard2.0/NCalc.MemoryCache.dll "$DEST/"
+          
       - name: Commit & push
+        env:
+          PATH_: ${{ vars.PACKAGE_PATH }}
         run: |
-          cd unity-package
+          cd "$PATH_"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add .
           git diff --staged --quiet || git commit -m "Update DLLs from $(date +%Y-%m-%d)"
           git push
-
