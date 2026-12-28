@@ -2,7 +2,7 @@
 >
 > [!TIP]
 > This is a Unity UPM branch of NCalc. Install via the following git URL:
-> `https://github.com/Sentires/uncalc.git?path=/src#upm`
+> `https://github.com/Sentires/uncalc.git?path=/src/NCalc#upm`
 >
 
 # NCalc
