@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "displayName": "UNCalc",
   "description": "NCalc wrapped for Unity",
-  "unity": "6000",
+  "unity": "",
   "unityRelease": "",
   "documentationUrl": "https://ncalc.gumbarros.com.br/",
   "keywords": [
