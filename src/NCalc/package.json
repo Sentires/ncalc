@@ -1,7 +1,13 @@
 {
   "name": "com.sentires.uncalc",
-  "displayName": "Unity Package",
   "version": "1.0.0",
-  "description": "Template for creating Unity game engine packages",
-  "dependencies": {}
+  "displayName": "UNCalc",
+  "description": "NCalc wrapped for Unity",
+  "unity": "6000",
+  "unityRelease": "",
+  "documentationUrl": "https://ncalc.gumbarros.com.br/",
+  "keywords": [
+    "ncalc",
+    "upm"
+  ]
 }
