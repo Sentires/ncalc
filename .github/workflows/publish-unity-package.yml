@@ -2,6 +2,7 @@ name: Publish Unity Package
 on:
   push:
     branches: [unity-build]
+  workflow_dispatch:
 
 jobs:
   build-and-push:
@@ -26,6 +27,7 @@ jobs:
         with:
           repository: ${{ vars.PACKAGE_REPO }}
           path: ${{ vars.PACKAGE_PATH }}
+          ref: ${{ vars.PACKAGE_BRANCH }}
           token: ${{ secrets.PACKAGE_REPO_TOKEN }}
 
       - name: Copy DLLs
@@ -39,6 +41,7 @@ jobs:
           
       - name: Commit & push
         env:
+          BRANCH: ${{ vars.PACKAGE_BRANCH }}
           PATH_: ${{ vars.PACKAGE_PATH }}
         run: |
           cd "$PATH_"
@@ -46,4 +49,4 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add .
           git diff --staged --quiet || git commit -m "Update DLLs from $(date +%Y-%m-%d)"
-          git push
+          git push origin "$BRANCH"
