@@ -39,7 +39,7 @@ jobs:
           for dll in publish/*.dll; do
             name=$(basename "$dll")
             case "$name" in
-              System.*.dll|netstandard.dll|mscorlib.dll|Microsoft.CSharp.dll)
+              System.*.dll|netstandard.dll|mscorlib.dll|*CSharp.dll)
                 echo "Skipping $name (BCL facade)"
                 ;;
               *)
