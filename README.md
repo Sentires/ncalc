@@ -1,3 +1,10 @@
+# UNCalc
+>
+> [!TIP]
+> This is a Unity UPM branch of NCalc. Install via the following git URL:
+> `https://github.com/Sentires/uncalc.git?path=/src#upm`
+>
+
 # NCalc
 
 [![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/ncalc/ncalc/build-test.yml)](https://github.com/ncalc/ncalc/actions/workflows/build-test.yml)
