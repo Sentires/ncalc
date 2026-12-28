@@ -8,7 +8,7 @@ jobs:
   build-and-push:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
@@ -23,7 +23,7 @@ jobs:
           dotnet build src/Plugins/NCalc.MemoryCache -c Release -f netstandard2.0
 
       - name: Checkout package repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: ${{ vars.PACKAGE_REPO }}
           path: ${{ vars.PACKAGE_PATH }}
