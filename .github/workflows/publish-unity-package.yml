@@ -37,11 +37,9 @@ jobs:
           mkdir -p "$DEST"
           rm -f "$DEST"/*.dll
 
-          ls -1 publish/*.dll          # ← here
-
           for dll in publish/*.dll; do
             name=$(basename "$dll")
-            if echo "$name" | grep -qiE '^(System\.|netstandard\.dll|mscorlib\.dll|Microsoft\.C[Ss]harp\.dll)'; then
+            if echo "$name" | grep -qiE '^(netstandard\.dll|mscorlib\.dll|Microsoft\.C[Ss]harp\.dll)$'; then
               echo "Skipping $name (BCL facade)"
             else
               cp "$dll" "$DEST/"
