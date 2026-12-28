@@ -35,7 +35,24 @@ jobs:
           DEST: ${{ vars.PACKAGE_PATH }}/Runtime
         run: |
           mkdir -p "$DEST"
-          cp publish/*.dll "$DEST/"
+          for dll in publish/*.dll; do
+            name=$(basename "$dll")
+            case "$name" in
+              System.*.dll|netstandard.dll|mscorlib.dll)
+                echo "Skipping $name (BCL facade)"
+                ;;
+              *)
+                cp "$dll" "$DEST/"
+                ;;
+            esac
+          done
+          
+          for required in NCalc.Core.dll NCalc.MemoryCache.dll NCalc.LambdaCompilation.dll; do
+            if [ ! -f "$DEST/$required" ]; then
+              echo "::error::Missing required DLL: $required"
+              exit 1
+            fi
+          done
           
       - name: Commit & push
         env:
